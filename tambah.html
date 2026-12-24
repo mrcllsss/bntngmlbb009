@@ -1,30 +1,28 @@
 <!doctype html>
-<html lang="id">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tambah Bintang</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-body{margin:0 auto;max-width:400px;padding:24px 16px;background:#14162b;color:#eef0ff;font:16px system-ui,sans-serif;text-align:center}
-#s{font-size:5rem;font-weight:800;color:#ffc83d}
-button,input{font:inherit;width:100%;box-sizing:border-box;margin-top:12px;padding:18px;border:0;border-radius:12px}
-button{color:#fff;font-weight:700}
-input{text-align:center}
+body{max-width:400px;margin:auto;padding:24px;background:#14162b;color:#fff;font:20px system-ui;text-align:center}
+button{width:100%;margin-top:12px;padding:20px;border:0;border-radius:12px;font:700 20px system-ui}
 </style>
-</head>
-<body>
-<div>★ <span id="s">0</span></div>
-<button style="background:#1f8f5b" onclick="set(n+1)">Win +1</button>
-<button style="background:#d0455a" onclick="set(n-1)">Lose -1</button>
-<input id="v" type="number" min="0" inputmode="numeric" placeholder="Isi total bintang, misal 68">
-<button style="background:#44497a" onclick="if(v.value!==''){set(+v.value);v.value=''}">Simpan total</button>
+<h1>★ <span id="star">-</span></h1>
+<div>Win <span id="win">-</span> &nbsp; Lose <span id="lose">-</span></div>
+<button onclick="add(1,0)">Win +1</button>
+<button onclick="add(0,1)">Lose +1</button>
+<button onclick="isi()">Isi total</button>
 <script>
-const s=document.getElementById('s'),v=document.getElementById('v');
-let n=0;
-try{n=+localStorage.getItem('star')||0}catch(e){}
-function set(x){n=Math.max(0,Math.floor(x)||0);s.textContent=n;try{localStorage.setItem('star',n)}catch(e){}}
-s.textContent=n;
-addEventListener('storage',e=>{if(e.key==='star'){n=+e.newValue||0;s.textContent=n}});
+const DB='TEMPEL_URL_FIREBASE'.replace(/\/$/,'');
+let s=null;
+function show(){for(const k in s)document.getElementById(k).textContent=s[k]}
+new EventSource(DB+'/skor.json').addEventListener('put',e=>{
+  s=JSON.parse(e.data).data||{win:0,lose:0,star:0};show();
+});
+function save(){show();fetch(DB+'/skor.json',{method:'PUT',body:JSON.stringify(s)}).then(r=>{if(!r.ok)alert('Gagal nyimpen, cek rules Firebase')}).catch(()=>alert('Gagal nyimpen, cek internet'))}
+function add(w,l){if(!s)return;s.win+=w;s.lose+=l;s.star=Math.max(0,s.star+w-l);save()}
+function isi(){
+  if(!s)return;
+  const w=prompt('Total win?',s.win),l=prompt('Total lose?',s.lose);
+  if(w===null||l===null)return;
+  s={win:+w||0,lose:+l||0,star:Math.max(0,(+w||0)-(+l||0))};save();
+}
 </script>
-</body>
-</html>
