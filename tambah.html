@@ -11,7 +11,7 @@ button{width:100%;margin-top:12px;padding:20px;border:0;border-radius:12px;font:
 <button onclick="add(0,1)">Lose +1</button>
 <button onclick="isi()">Isi total</button>
 <script>
-const DB='TEMPEL_URL_FIREBASE'.replace(/\/$/,'');
+const DB='https://bintang-mlbb-default-rtdb.asia-southeast1.firebasedatabase.app';
 let s=null;
 function show(){for(const k in s)document.getElementById(k).textContent=s[k]}
 new EventSource(DB+'/skor.json').addEventListener('put',e=>{
