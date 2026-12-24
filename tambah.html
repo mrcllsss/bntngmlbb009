@@ -3,13 +3,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 body{max-width:400px;margin:auto;padding:24px;background:#14162b;color:#fff;font:20px system-ui;text-align:center}
-button{width:100%;margin-top:12px;padding:20px;border:0;border-radius:12px;font:700 20px system-ui}
+button{width:100%;margin-top:12px;padding:20px;border:0;border-radius:12px;font:700 20px system-ui;background:#44497a;color:#fff}
 </style>
 <h1>★ <span id="star">-</span></h1>
 <div>Win <span id="win">-</span> &nbsp; Lose <span id="lose">-</span></div>
-<button onclick="add(1,0)">Win +1</button>
-<button onclick="add(0,1)">Lose +1</button>
+<button style="background:#1f8f5b" onclick="add(1,0)">Win +1</button>
+<button style="background:#d0455a" onclick="add(0,1)">Lose +1</button>
 <button onclick="isi()">Isi total</button>
+<button style="background:#666" onclick="resetSkor()">Reset</button>
 <script>
 const DB='https://bintang-mlbb-default-rtdb.asia-southeast1.firebasedatabase.app';
 let s=null;
@@ -24,5 +25,9 @@ function isi(){
   const w=prompt('Total win?',s.win),l=prompt('Total lose?',s.lose);
   if(w===null||l===null)return;
   s={win:+w||0,lose:+l||0,star:Math.max(0,(+w||0)-(+l||0))};save();
+}
+function resetSkor(){
+  if(!s||!confirm('Reset skor jadi 0?'))return;
+  s={win:0,lose:0,star:0};save();
 }
 </script>
