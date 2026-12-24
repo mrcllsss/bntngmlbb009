@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tambah Bintang</title>
+<style>
+body{margin:0 auto;max-width:400px;padding:24px 16px;background:#14162b;color:#eef0ff;font:16px system-ui,sans-serif;text-align:center}
+#s{font-size:5rem;font-weight:800;color:#ffc83d}
+button,input{font:inherit;width:100%;box-sizing:border-box;margin-top:12px;padding:18px;border:0;border-radius:12px}
+button{color:#fff;font-weight:700}
+input{text-align:center}
+</style>
+</head>
+<body>
+<div>★ <span id="s">0</span></div>
+<button style="background:#1f8f5b" onclick="set(n+1)">Win +1</button>
+<button style="background:#d0455a" onclick="set(n-1)">Lose -1</button>
+<input id="v" type="number" min="0" inputmode="numeric" placeholder="Isi total bintang, misal 68">
+<button style="background:#44497a" onclick="if(v.value!==''){set(+v.value);v.value=''}">Simpan total</button>
+<script>
+const s=document.getElementById('s'),v=document.getElementById('v');
+let n=0;
+try{n=+localStorage.getItem('star')||0}catch(e){}
+function set(x){n=Math.max(0,Math.floor(x)||0);s.textContent=n;try{localStorage.setItem('star',n)}catch(e){}}
+s.textContent=n;
+addEventListener('storage',e=>{if(e.key==='star'){n=+e.newValue||0;s.textContent=n}});
+</script>
+</body>
+</html>
