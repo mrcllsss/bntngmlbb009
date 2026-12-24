@@ -8,8 +8,8 @@ small{display:block;font-size:11vmin;color:#fff}
 <div>★ <span id="star">-</span></div>
 <small>Win <span id="win">-</span> &nbsp; Lose <span id="lose">-</span></small>
 <script>
-const ID=(new URLSearchParams(location.search).get('id')||'utama').toLowerCase().replace(/[^a-z0-9_-]/g,'');
-new EventSource('https://bintang-mlbb-default-rtdb.asia-southeast1.firebasedatabase.app/skor/'+(ID||'utama')+'.json').addEventListener('put',e=>{
+const ID=(new URLSearchParams(location.search).get('id')||'utama').toLowerCase().replace(/[^a-z0-9_-]/g,'')||'utama';
+new EventSource('https://bintang-mlbb-default-rtdb.asia-southeast1.firebasedatabase.app/skor/'+ID+'.json').addEventListener('put',e=>{
   const s=JSON.parse(e.data).data||{win:0,lose:0,star:0};
   for(const k in s)document.getElementById(k).textContent=s[k];
 });
