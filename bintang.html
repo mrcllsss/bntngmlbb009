@@ -1,25 +1,16 @@
 <!doctype html>
-<html lang="id">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bintang</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-html,body{margin:0;height:100%;background:transparent}
-body{display:flex;align-items:center;justify-content:center;font:800 28vmin system-ui,sans-serif;color:#ffc83d;text-shadow:0 0 6px #000,0 2px 4px #000;user-select:none}
-body{flex-direction:column}
-small{font-size:11vmin;color:#fff}
+body{margin:0;background:transparent;text-align:center;font:800 28vmin system-ui;color:#ffc83d;text-shadow:0 0 6px #000}
+small{display:block;font-size:11vmin;color:#fff}
 </style>
-</head>
-<body>
-<div>★ <span id="star">0</span></div>
-<small>Win <span id="win">0</span> &nbsp; Lose <span id="lose">0</span></small>
+<div>★ <span id="star">-</span></div>
+<small>Win <span id="win">-</span> &nbsp; Lose <span id="lose">-</span></small>
 <script>
-let s={win:0,lose:0,star:0};
-function load(){try{const d=JSON.parse(localStorage.getItem('bintang'));if(d)s=d;else s.star=+localStorage.getItem('star')||0}catch(e){}}
-function show(){for(const k in s)document.getElementById(k).textContent=s[k]}
-addEventListener('storage',()=>{load();show()});
-load();show();
+const DB='TEMPEL_URL_FIREBASE'.replace(/\/$/,'');
+new EventSource(DB+'/skor.json').addEventListener('put',e=>{
+  const s=JSON.parse(e.data).data||{win:0,lose:0,star:0};
+  for(const k in s)document.getElementById(k).textContent=s[k];
+});
 </script>
-</body>
-</html>
