@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bintang</title>
+<style>
+html,body{margin:0;height:100%;background:transparent}
+body{display:flex;align-items:center;justify-content:center;font:800 28vmin system-ui,sans-serif;color:#ffc83d;text-shadow:0 0 6px #000,0 2px 4px #000;user-select:none;cursor:pointer}
+</style>
+</head>
+<body>
+<div>★ <span id="s">0</span></div>
+<script>
+let n=0;
+try{n=+localStorage.getItem('star')||0}catch(e){}
+const show=()=>{document.getElementById('s').textContent=n;try{localStorage.setItem('star',n)}catch(e){}};
+// Ketuk sisi kanan = +1, sisi kiri = -1
+document.onclick=e=>{n=Math.max(0,n+(e.clientX>innerWidth/2?1:-1));show()};
+show();
+</script>
+</body>
+</html>
