@@ -21,13 +21,20 @@ try{pin=localStorage.getItem('pin_'+ID)||''}catch(e){}
 function show(){for(const k of ['win','lose','star'])document.getElementById(k).textContent=s[k]}
 function ambil(d){s=d||{win:0,lose:0,star:0};show()}
 new EventSource(DB+'/skor/'+ID+'.json').addEventListener('put',e=>ambil(JSON.parse(e.data).data));
-async function save(baru){
-  if(!pin)pin=prompt('PIN '+ID+'?')||'';
-  if(!pin)return;
+function kirim(baru){
   const data={['kunci/'+ID]:{pin:pin,t:{'.sv':'timestamp'}},['skor/'+ID]:baru};
+  return fetch(DB+'/.json',{method:'PATCH',body:JSON.stringify(data)});
+}
+async function save(baru){
+  if(!pin)pin=prompt('PIN '+ID+'? (nama baru: bikin PIN, min 8)')||'';
+  if(!pin)return;
   try{
-    const r=await fetch(DB+'/.json',{method:'PATCH',body:JSON.stringify(data)});
-    if(!r.ok){pin='';try{localStorage.removeItem('pin_'+ID)}catch(e){}return alert('PIN salah atau ditolak')}
+    let r=await kirim(baru);
+    if(!r.ok){
+      const daftar=await fetch(DB+'/pin/'+ID+'.json',{method:'PUT',body:JSON.stringify(pin)});
+      if(daftar.ok)r=await kirim(baru);
+    }
+    if(!r.ok){pin='';try{localStorage.removeItem('pin_'+ID)}catch(e){}return alert('PIN salah, atau PIN baru kurang dari 8')}
     try{localStorage.setItem('pin_'+ID,pin)}catch(e){}
     ambil(baru);
   }catch(e){alert('Gagal nyimpen, cek internet')}
